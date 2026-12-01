@@ -87,9 +87,15 @@
 </style>
 
 <script>
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const lowPower =
+    matchMedia('(pointer: coarse)').matches ||
+    innerWidth < 760 ||
+    (nav.deviceMemory ?? 8) <= 4 ||
+    (navigator.hardwareConcurrency ?? 8) <= 2;
   const root = document.querySelector<HTMLElement>('[data-meadow]');
   const canvas = root?.querySelector<HTMLCanvasElement>('canvas');
-  if (root && canvas) {
+  if (root && canvas && !lowPower) {
     const start = () =>
       import('../scripts/meadow')
         .then((m) =>

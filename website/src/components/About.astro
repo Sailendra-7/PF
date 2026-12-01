@@ -1,6 +1,7 @@
 ---
 import Sprig from './Sprig.astro';
-import { site, asset } from '../data/site';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { site } from '../data/site';
 const icons = ['hill', 'sprout', 'book', 'chip', 'bubble', 'firefly'];
 const cards = site.focus.map((front, i) => ({ front, icon: icons[i % icons.length] }));
 ---
@@ -11,7 +12,14 @@ const cards = site.focus.map((front, i) => ({ front, icon: icons[i % icons.lengt
     <div class="body">
       <h2 id="about-h" class="serif reveal">{site.tagline}</h2>
       <div class={`intro ${site.photo ? 'with-photo' : ''}`}>
-        {site.photo && <img class="photo reveal" src={asset(site.photo)} alt={`Portrait of ${site.name}`} loading="lazy" width="900" height="1200" />}
+        {site.photo && <ResponsiveImage
+          class="photo reveal"
+          src={site.photo}
+          alt={`Portrait of ${site.name}`}
+          sizes="(min-width: 900px) 320px, (min-width: 600px) 50vw, calc(100vw - 2.5rem)"
+          width={900}
+          height={1200}
+        />}
         <div class="cols reveal">
           {site.bio.map((t) => <p>{t}</p>)}
         </div>
@@ -52,10 +60,14 @@ const cards = site.focus.map((front, i) => ({ front, icon: icons[i % icons.lengt
     font-size: clamp(2rem, 4.6vw, 3.75rem);
     max-width: 20ch;
   }
+  .body {
+    min-width: 0;
+  }
   .cols {
     display: grid;
     gap: 1.5rem;
     max-width: 62ch;
+    min-width: 0;
   }
   .cols p {
     margin: 0;
@@ -64,7 +76,7 @@ const cards = site.focus.map((front, i) => ({ front, icon: icons[i % icons.lengt
     display: grid;
     gap: 2.5rem;
   }
-  .photo {
+  :global(.photo) {
     display: block;
     width: min(100%, 22rem);
     height: auto;
@@ -153,11 +165,11 @@ const cards = site.focus.map((front, i) => ({ front, icon: icons[i % icons.lengt
       gap: 4rem;
       align-items: start;
     }
-    .photo {
+    :global(.photo) {
       width: 100%;
     }
     .grid {
-      grid-template-columns: 1fr 3fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     }
     .grid > .mono {
       margin: 0.6rem 0 0;

@@ -1,0 +1,27 @@
+---
+import { asset, optimizedAsset } from '../data/site';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  class?: string;
+  width: number;
+  height: number;
+}
+
+const { src, alt, sizes, class: className, width, height } = Astro.props;
+const optimized = /^\/(?:uploads|images)\/.*\.(?:avif|jpe?g|png|webp)$/i.test(src);
+---
+
+<img
+  src={optimized ? optimizedAsset(src, 960) : asset(src)}
+  srcset={optimized ? `${optimizedAsset(src, 480)} 480w, ${optimizedAsset(src, 960)} 960w` : undefined}
+  sizes={optimized ? sizes : undefined}
+  alt={alt}
+  class={className}
+  width={width}
+  height={height}
+  loading="lazy"
+  decoding="async"
+/>

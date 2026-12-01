@@ -16,6 +16,8 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs dist/
 ```
 
+Referenced photos are converted to responsive WebP variants before development and production builds. Original uploads remain unchanged for the admin panel.
+
 Deployed by `.github/workflows/deploy.yml` on every push to `main`. If the site lives at `https://<user>.github.io/PF` instead of a custom domain, set `BASE_PATH=/PF` for the build step.
 
 Meadow photo credits: `src/assets/landscapes/CREDITS.md`.

@@ -14,6 +14,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const asset = (src: string) =>
   !src || /^(https?:)?\/\//.test(src) || src.startsWith('data:') ? src : `${base}${src.startsWith('/') ? '' : '/'}${src}`;
 
+export const optimizedAsset = (src: string, width: 480 | 960) => {
+  if (!/^\/(?:uploads|images)\/.*\.(?:avif|jpe?g|png|webp)$/i.test(src)) return asset(src);
+  const optimized = src.replace(/\.(?:avif|jpe?g|png|webp)$/i, `-${width}.webp`);
+  const encoded = `/optimized${optimized}`.split('/').map(encodeURIComponent).join('/');
+  return asset(encoded);
+};
+
 const p = profileRaw as Record<string, unknown>;
 
 export const site = {
